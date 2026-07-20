@@ -1,0 +1,359 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 195 9% 90%;
+    --card: 0 0% 0%;
+    --card-foreground: 195 9% 90%;
+    --popover: 0 0% 0%;
+    --popover-foreground: 195 9% 90%;
+    --primary: 155 100% 48%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 200 5% 14%;
+    --secondary-foreground: 195 9% 90%;
+    --muted: 200 5% 12%;
+    --muted-foreground: 200 6% 60%;
+    --accent: 200 6% 16%;
+    --accent-foreground: 195 9% 90%;
+    --destructive: 10 100% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 200 6% 30%;
+    --input: 200 6% 35%;
+    --ring: 155 100% 48%;
+    --radius: 0rem;
+  }
+
+  * {
+    @apply border-border;
+    border-radius: 0 !important;
+  }
+
+  em,
+  i {
+    font-style: normal;
+  }
+
+  html,
+  body {
+    background: #000000;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Space Mono', 'ZCOOL QingKe HuangYou', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* full-screen scanline overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.28) 3px
+    );
+    animation: scan-drift 9s linear infinite;
+  }
+
+  /* faint CRT flicker / glow breathing */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9989;
+    pointer-events: none;
+    background: rgba(0, 244, 142, 0.018);
+    animation: crt-flicker 4.2s ease-in-out infinite;
+  }
+}
+
+@keyframes scan-drift {
+  from {
+    background-position-y: 0;
+  }
+  to {
+    background-position-y: 6px;
+  }
+}
+
+@keyframes crt-flicker {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  9% {
+    opacity: 0.4;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  46% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 0.5;
+  }
+  80% {
+    opacity: 0.75;
+  }
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes jitter {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-1px, 1px);
+  }
+  40% {
+    transform: translate(1px, -1px);
+  }
+  60% {
+    transform: translate(-1px, 0);
+  }
+  80% {
+    transform: translate(1px, 1px);
+  }
+}
+
+/* screen shake during corruption wave */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  15% {
+    transform: translate(-3px, 2px);
+  }
+  30% {
+    transform: translate(2px, -2px);
+  }
+  45% {
+    transform: translate(-2px, -1px);
+  }
+  60% {
+    transform: translate(3px, 1px);
+  }
+  75% {
+    transform: translate(-1px, 2px);
+  }
+}
+
+/* giant-number day rollover flash */
+@keyframes day-flip {
+  0% {
+    opacity: 0.1;
+    transform: translateY(-6px) skewX(-8deg);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(3px) skewX(4deg);
+  }
+  50% {
+    opacity: 0.3;
+    transform: translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* decayed flicker for expired cards */
+@keyframes past-flicker {
+  0%,
+  100% {
+    border-color: rgba(228, 232, 233, 0.16);
+  }
+  47% {
+    border-color: rgba(228, 232, 233, 0.16);
+  }
+  50% {
+    border-color: rgba(255, 42, 0, 0.65);
+  }
+  53% {
+    border-color: rgba(228, 232, 233, 0.16);
+  }
+  71% {
+    border-color: rgba(228, 232, 233, 0.16);
+  }
+  73% {
+    border-color: rgba(255, 42, 0, 0.4);
+  }
+  75% {
+    border-color: rgba(228, 232, 233, 0.16);
+  }
+}
+
+/* chaos mode: full-screen inversion flicker */
+@keyframes chaos-flick {
+  0% {
+    filter: invert(1);
+  }
+  50% {
+    filter: invert(0);
+  }
+  62% {
+    filter: invert(1);
+  }
+  100% {
+    filter: invert(0);
+  }
+}
+
+@layer utilities {
+  .shake {
+    animation: shake 0.14s steps(2) 8;
+  }
+
+  .day-flip {
+    animation: day-flip 0.6s steps(6) both;
+  }
+
+  .past-flicker {
+    animation: past-flicker 6s steps(1) infinite;
+  }
+
+  .chaos-invert {
+    animation: chaos-flick 0.16s steps(3) infinite;
+  }
+
+  /* broken card grid slot: deterministic tilt via --tilt, snap-to-focus on hover/tap */
+  .card-slot {
+    flex: 1 1 260px;
+    max-width: 100%;
+    transform: translateY(var(--dy, 0px)) rotate(var(--tilt, 0deg));
+    transition:
+      flex-grow 300ms ease,
+      transform 300ms ease;
+  }
+
+  .card-slot:hover,
+  .card-slot.slot-focused {
+    flex-grow: 2.4;
+    transform: translateY(0) rotate(0deg);
+    z-index: 5;
+  }
+
+  .cds-crosshair,
+  .cds-crosshair * {
+    cursor: none !important;
+  }
+
+  .font-pixel {
+    font-family: 'Press Start 2P', 'ZCOOL QingKe HuangYou', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+
+  .font-vt {
+    font-family: 'VT323', 'ZCOOL QingKe HuangYou', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+
+  .font-term {
+    font-family: 'Space Mono', 'ZCOOL QingKe HuangYou', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+
+  .glow {
+    text-shadow:
+      0 0 6px rgba(0, 244, 142, 0.8),
+      0 0 20px rgba(0, 244, 142, 0.35);
+  }
+
+  .glow-amber {
+    text-shadow:
+      0 0 6px rgba(255, 176, 0, 0.8),
+      0 0 20px rgba(255, 176, 0, 0.35);
+  }
+
+  .glow-red {
+    text-shadow:
+      0 0 6px rgba(255, 42, 0, 0.8),
+      0 0 20px rgba(255, 42, 0, 0.35);
+  }
+
+  /* very subtle halo for cold-white text */
+  .glow-w {
+    text-shadow: 0 0 5px rgba(228, 232, 233, 0.22);
+  }
+
+  .term-panel {
+    background: rgba(228, 232, 233, 0.04);
+    border: 1px solid rgba(228, 232, 233, 0.16);
+    box-shadow: 4px 4px 0 rgba(228, 232, 233, 0.07);
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .term-panel-hover:hover {
+    border-color: rgba(0, 244, 142, 0.75);
+    box-shadow:
+      4px 4px 0 rgba(0, 244, 142, 0.35),
+      0 0 18px rgba(0, 244, 142, 0.2);
+  }
+
+  .cut-corners {
+    clip-path: polygon(
+      18px 0,
+      calc(100% - 18px) 0,
+      100% 18px,
+      100% calc(100% - 18px),
+      calc(100% - 18px) 100%,
+      18px 100%,
+      0 calc(100% - 18px),
+      0 18px
+    );
+  }
+
+  .cursor-blink {
+    animation: blink 1s step-end infinite;
+  }
+
+  .jitter {
+    animation: jitter 0.28s steps(2) infinite;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 48s steps(360) linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
